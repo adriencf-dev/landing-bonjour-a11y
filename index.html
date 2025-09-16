@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>bonjour-a11y — Mini Landing</title>
+  <meta name="description" content="Mini landing accessible, mobile-first. Objectifs B1→B5 : sémantique, nav clavier, micro-interactions, responsive, tests VO." />
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/style.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <div class="container">
+    <header>
+      <div class="brand">bonjour-a11y</div>
+
+      <nav aria-label="Navigation principale">
+        <a href="#features">Fonctions</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button id="themeToggle" aria-pressed="false" aria-label="Activer le thème sombre" title="Activer le thème sombre">
+        <span aria-hidden="true" id="themeIcon">*</span>
+        <span class="sr-only" id="themeLabel">Activer le thème sombre</span>
+      </button>      
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="copy">
+          <h1 id="hero-title">Une navigation douce pour toustes</h1>
+          <p class="lead">Prototype mobile-first, pensé pour les personnes hypersensibles, TDAH, seniors — accès simple, calme & humain.</p>
+          <p class="lead" id="mood">Ambiance : apaisée, claire, inclusive.</p>
+          <a class="cta" href="#contact" id="startBtn">Commencer calmement</a>
+        </div>
+
+        <div class="illus" role="img" aria-label="Décor abstrait doux, couleurs pastel">
+          <img src="assets/leo.png" alt="">
+        </div>
+      </section>
+
+      <section id="features" aria-labelledby="features-title">
+        <h2 id="features-title">Fonctions clés</h2>
+        <ul>
+          <li>Mode lecture simplifiée (bientôt)</li>
+          <li>Bouton pause mentale (bientôt)</li>
+          <li>Profils persistants (bientôt)</li>
+        </ul>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">Notre approche</h2>
+        <p>Design humain, tests utilisateurs et respect de la vie privée. Ce prototype sert d’atelier d’apprentissage.</p>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+
+        <form aria-describedby="contact-help">
+          <p id="contact-help" class="lead">Entre ton email si tu veux être tenu·e au courant des avancées.</p>
+
+          <label for="email">Ton email</label><br>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required />
+
+          <div aria-live="polite" class="sr-only" id="emailHint">Exemple : nom@domaine.tld</div>
+
+          <button type="submit">Envoyer</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <small>© 2025 bonjour-a11y — Prototype pédagogique</small>
+    </footer>
+  </div>
+</body>
+</html>
